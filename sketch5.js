@@ -479,7 +479,13 @@ function draw() {
 }
 
 function keyPressed() {
+  // Ignore Enter while Ash is between integer positions.
+  if (keyCode == ENTER && (walking || count % 2 !== 0)) {
+    return false;
+  }
+
   const currentP = round((count - 20) / 2);
+  p = currentP;
   if(keyCode == RIGHT_ARROW  || keyCode == 68){
      // count += 1
     if(facing == 1 && walking == false && !wrongAnswer && !pressEnter && currentP < maxP){
